@@ -36,6 +36,7 @@ describe("landing text", () => {
     expect(text.REAPER_DESCRIPTION).toBe(
       "A Kiro Crew app that watches for new statements each month and drafts cancellation emails when you ask.",
     );
+    expect(text.REAPER_LABEL).toBe("The Reaper:");
     expect(text.KIRO_LINK).toEqual({ text: "Built with Kiro", href: "https://kiro.dev" });
     expect(text.US_SAMPLE_FILE_NAME).toBe("us-signed.csv");
   });

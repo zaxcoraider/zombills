@@ -4,6 +4,7 @@ import ukDebitCredit from "../../../../../samples/uk-debit-credit.csv?raw";
 import usSigned from "../../../../../samples/us-signed.csv?raw";
 import withPreamble from "../../../../../samples/with-preamble.csv?raw";
 import { analyzeStatement } from "./analyze-statement";
+import { assumedValueNotes } from "./assumed-values";
 
 describe("analyzeStatement outcome kinds", () => {
   it("returns empty for an empty string and for blank lines", () => {
@@ -175,6 +176,30 @@ const SAMPLES: Expected[] = [
     },
   },
 ];
+
+describe("analyzeStatement currency option", () => {
+  it("passes the currency to the parser: source option, code USD, the other facts unchanged", () => {
+    const plain = analyzeStatement(usSigned);
+    const withOption = analyzeStatement(usSigned, { currency: "USD" });
+    if (plain.kind !== "results" || withOption.kind !== "results") {
+      throw new Error("expected results for the US Sample");
+    }
+    expect(plain.detectedCurrency).toEqual({ code: "USD", source: "default" });
+    expect(withOption.detectedCurrency).toEqual({ code: "USD", source: "option" });
+    expect(withOption).toEqual({ ...plain, detectedCurrency: { code: "USD", source: "option" } });
+    // Same other notes: the US Sample has no other Assumed value, so only the currency note goes.
+    expect(plain.detectedDateFormat).toEqual(withOption.detectedDateFormat);
+    expect(plain.detectedSignConvention).toEqual(withOption.detectedSignConvention);
+    expect(assumedValueNotes(plain)).toEqual([
+      "No currency was found in the statement, so amounts are shown in USD.",
+    ]);
+    expect(assumedValueNotes(withOption)).toEqual([]);
+  });
+
+  it("runs as before when the options carry no currency", () => {
+    expect(analyzeStatement(usSigned, {})).toEqual(analyzeStatement(usSigned));
+  });
+});
 
 describe.each(SAMPLES)("analyzeStatement on the $name Sample", (sample) => {
   const outcome = analyzeStatement(sample.csv);

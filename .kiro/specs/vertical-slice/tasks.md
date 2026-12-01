@@ -253,6 +253,11 @@ Components are written first and tested through `SlicePage` in tasks 18 and 19, 
   - Do not commit. Stop and report results. Do not start the column-mapping, classifier or haunted-UI work.
   - _Requirements: all (traceability)_
 
+- [x] 25. Sample currency option (`logic/analyze-statement.ts`, `samples.ts`, `slice-page.tsx`)
+  - Owner decision amending Requirement 3.1 and the glossary's Pipeline: `analyzeStatement(csv, options?: { currency?: string })` passes `currency` to `parseStatement` only when given. `Sample` gains `currency?: string`, set to "USD" on `us-signed.csv` and `with-preamble.csv` only. `runAnalysis` passes it only when the source is a Sample; uploaded files are unchanged.
+  - Tests: `analyze-statement.test.ts` "analyzeStatement currency option" (source "option", code USD, every other fact and the other notes the same; empty options equal no options). `slice-page.test.tsx`: the US Sample shows no "No currency was found" note; an uploaded File with the same CSV text shows the exact note once (keeps Req 5.1a covered). `pro-polish-page.test.tsx` "shows the assumed-currency footnote…" now uploads that File instead of summoning, keeping every styling assertion.
+  - _Requirements: 3.1, 5.1a_
+
 ---
 
 ## Property → task map

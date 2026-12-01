@@ -27,7 +27,7 @@ Out of scope for this spec:
 
 - **Page**: The vertical-slice page of `@zombills/web`, served at the site root.
 - **Spike**: The existing art spike, the `BurialSpike` component in `apps/web/src/spike`.
-- **Pipeline**: `parseStatement(csv)` → `normalizeTransactions(result.transactions)` → `detectSubscriptions(normalized)` from `@zombills/core`, called with no options.
+- **Pipeline**: `parseStatement(csv, options)` → `normalizeTransactions(result.transactions)` → `detectSubscriptions(normalized)` from `@zombills/core`. The only option is `currency`, passed to `parseStatement` only when the Analyzer is given one (Requirement 3.1); otherwise every call has no options. *(Amended: Sample currency option. Was "called with no options".)*
 - **Analyzer**: A pure function in `apps/web` that takes the statement text and returns an Analysis outcome (Requirement 3). It holds the pipeline glue and no React or DOM code.
 - **Analysis outcome**: The Analyzer's result: one of the kinds in Requirement 3.2.
 - **Statement source**: Where the statement text came from: a dropped file, a file picked with the file button, or a Sample.
@@ -81,7 +81,7 @@ Out of scope for this spec:
 
 #### Acceptance Criteria
 
-1. THE Analyzer SHALL be a pure function `analyzeStatement(csv: string): AnalysisOutcome` that runs the Pipeline on `csv`. It SHALL NOT read or write the DOM, storage, the clock or the network, and SHALL NOT log.
+1. THE Analyzer SHALL be a pure function `analyzeStatement(csv: string, options?: { currency?: string }): AnalysisOutcome` that runs the Pipeline on `csv`, passing `currency` to `parseStatement` only WHEN it is given. THE Page SHALL pass a `currency` only for a Sample that names one (`us-signed.csv` and `with-preamble.csv` name "USD"); an uploaded file SHALL be analysed with no options, so Requirement 5.1a still notes an assumed currency for it. *(Amended: Sample currency option. Was `analyzeStatement(csv: string): AnalysisOutcome` with no options.)* It SHALL NOT read or write the DOM, storage, the clock or the network, and SHALL NOT log.
 2. THE Analyzer SHALL return exactly one of these outcomes:
 
    | Outcome `kind` | WHEN |

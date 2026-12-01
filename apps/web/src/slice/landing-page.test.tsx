@@ -15,10 +15,17 @@ import {
   PRIVACY_BADGE_TEXT,
   READ_PRIVACY_NOTE,
   REAPER_DESCRIPTION,
+  REAPER_LABEL,
   REAPER_LINK,
   REPO_LINK,
 } from "./logic/landing-text";
-import { PRIVACY_NOTE, STATEMENT_TIP, droppedNote, restoredLine } from "./logic/memory-text";
+import {
+  PRIVACY_LABEL,
+  PRIVACY_NOTE,
+  STATEMENT_TIP,
+  droppedNote,
+  restoredLine,
+} from "./logic/memory-text";
 import { LANDING_SKY_BACKGROUND, SKY_BACKGROUND } from "./graveyard/graveyard-backdrop";
 import { SAMPLES } from "./samples";
 import { createGraveyardStore } from "./storage/graveyard-store";
@@ -446,9 +453,35 @@ describe("Landing view: Footer", () => {
     const reaper = within(list).getByRole("link", { name: REAPER_LINK.text });
     const privacy = within(list).getByRole("button", { name: PRIVACY_TOMBSTONE });
     const kiro = within(list).getByRole("link", { name: KIRO_LINK.text });
+    const reaperLabel = within(footer).getByText(REAPER_LABEL);
     const description = within(footer).getByText(REAPER_DESCRIPTION);
+    const privacyLabel = within(footer).getByText(PRIVACY_LABEL);
     const note = within(footer).getByText(PRIVACY_NOTE);
-    expectInOrder(repo, reaper, privacy, kiro, description, note);
+    expectInOrder(repo, reaper, privacy, kiro, reaperLabel, description, privacyLabel, note);
+    for (const [label, text, line] of [
+      [reaperLabel, REAPER_LABEL, description],
+      [privacyLabel, PRIVACY_LABEL, note],
+    ] as const) {
+      // Each bold label sits immediately before its line, inside the same wrapper.
+      expect(label.tagName).toBe("SPAN");
+      expect(label.className).toBe("font-bold");
+      expect(label.textContent).toBe(text);
+      expect(label.nextSibling?.nodeType).toBe(Node.TEXT_NODE);
+      expect(label.nextSibling?.textContent).toBe(" ");
+      expect(label.nextSibling?.nextSibling).toBe(line);
+      expect(label.previousSibling).toBeNull();
+      expect(line.nextSibling).toBeNull();
+      expect(label.parentElement).toBe(line.parentElement);
+      expect(line.tagName).toBe("P");
+      expect(line.className).toBe("inline");
+    }
+    expect(description.textContent).toBe(REAPER_DESCRIPTION);
+    expect(note.textContent).toBe(PRIVACY_NOTE);
+    expect(description.parentElement?.textContent).toBe(`${REAPER_LABEL} ${REAPER_DESCRIPTION}`);
+    expect(note.parentElement?.textContent).toBe(`${PRIVACY_LABEL} ${PRIVACY_NOTE}`);
+    expect(description.parentElement?.className).toBe("relative mt-4 text-small text-bone");
+    expect(note.parentElement?.className).toBe("relative mt-2 text-small text-bone");
+    expect(note.getAttribute("tabindex")).toBe("-1");
     expect(repo.getAttribute("href")).toBe("https://github.com/zaxcoraider/zombills");
     expect(reaper.getAttribute("href")).toBe("https://github.com/zaxcoraider/zombills-reaper");
     expect(kiro.getAttribute("href")).toBe("https://kiro.dev");
@@ -474,6 +507,10 @@ describe("Landing view: Footer", () => {
     const description = within(footer).getByText(
       (_content, element) => element?.textContent === REAPER_DESCRIPTION && element.tagName === "P",
     );
+    expect(description.id).not.toBe("");
+    expect(document.getElementById(description.id)?.textContent).toBe(REAPER_DESCRIPTION);
+    expect(description.previousElementSibling?.textContent).toBe(REAPER_LABEL);
+    expect(description.previousElementSibling?.tagName).toBe("SPAN");
     expect(description.closest("ul")).toBeNull();
     expect(link.contains(description)).toBe(false);
     expect(link.getAttribute("aria-describedby")?.split(" ")[0]).toBe(description.id);

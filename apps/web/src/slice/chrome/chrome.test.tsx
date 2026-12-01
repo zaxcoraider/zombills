@@ -16,10 +16,11 @@ import {
   KIRO_LINK,
   PRIMARY_ACTION_NAME,
   REAPER_DESCRIPTION,
+  REAPER_LABEL,
   REAPER_LINK,
   REPO_LINK,
 } from "../logic/landing-text";
-import { PRIVACY_NOTE } from "../logic/memory-text";
+import { PRIVACY_LABEL, PRIVACY_NOTE } from "../logic/memory-text";
 import { FooterTombstone } from "./footer-tombstone";
 import { LeaveQuestion } from "./leave-question";
 
@@ -497,6 +498,35 @@ describe("Footer graveyard", () => {
     expect(notes[0]?.getAttribute("tabindex")).toBe("-1");
     expect(footer().contains(notes[0] ?? null)).toBe(true);
     expect(screen.queryByText("Built with Kiro.")).toBeNull();
+  });
+
+  it("leads the Reaper description and the Privacy note with bold labels, after the list", () => {
+    render(<App />);
+    const list = within(footer()).getByRole("list", { name: SITE_LINKS_NAME });
+    const lines = [...footer().querySelectorAll("[data-footer-line]")];
+    expect(lines.map((line) => line.getAttribute("data-footer-line"))).toEqual([
+      "reaper",
+      "privacy",
+    ]);
+    expect(lines.map((line) => line.textContent)).toEqual([
+      `${REAPER_LABEL} ${REAPER_DESCRIPTION}`,
+      `${PRIVACY_LABEL} ${PRIVACY_NOTE}`,
+    ]);
+    expect(list.nextElementSibling).toBe(lines[0]);
+    expect(lines[0]?.nextElementSibling).toBe(lines[1]);
+    for (const line of lines) {
+      const children = [...line.children];
+      expect(children.map((child) => child.tagName)).toEqual(["SPAN", "P"]);
+      expect(children[0]?.className).toBe("font-bold");
+      expect(children[0]?.nextSibling?.textContent).toBe(" ");
+      expect(children[0]?.nextSibling?.nextSibling).toBe(children[1]);
+    }
+    expect(lines[0]?.children[1]?.textContent).toBe(REAPER_DESCRIPTION);
+    expect(lines[1]?.children[1]?.textContent).toBe(PRIVACY_NOTE);
+    expect(lines[1]?.children[1]?.getAttribute("tabindex")).toBe("-1");
+    const reaper = within(list).getByRole("link", { name: new RegExp(`^${REAPER_LINK.text}`) });
+    const descId = (reaper.getAttribute("aria-describedby") ?? "").split(" ")[0] ?? "";
+    expect(document.getElementById(descId)).toBe(lines[0]?.children[1]);
   });
 
   async function expectPrivacyStoneFocusesNote() {

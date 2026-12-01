@@ -42,10 +42,17 @@ export type AnalysisOutcome =
 export type ResultsOutcome = Extract<AnalysisOutcome, { kind: "results" }>;
 export type NoSubscriptionsOutcome = Extract<AnalysisOutcome, { kind: "no-subscriptions" }>;
 
-/** Runs the Pipeline with no options. Pure and total: never throws (Req 3.1–3.5). */
-export function analyzeStatement(csv: string): AnalysisOutcome {
+/** Options for one Pipeline run (Req 3.1). */
+export interface AnalyzeOptions {
+  /** Passed to parseStatement only when given; a Sample names its own currency. */
+  currency?: string;
+}
+
+/** Runs the Pipeline. Pure and total: never throws (Req 3.1–3.5). */
+export function analyzeStatement(csv: string, options?: AnalyzeOptions): AnalysisOutcome {
   try {
-    const parsed = parseStatement(csv);
+    const currency = options?.currency;
+    const parsed = currency === undefined ? parseStatement(csv) : parseStatement(csv, { currency });
 
     if (parsed.status === "error") {
       if (parsed.reason === EMPTY_CSV_REASON || parsed.reason === NO_CONTENT_ROWS_REASON) {

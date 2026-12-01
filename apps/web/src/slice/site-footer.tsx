@@ -8,8 +8,14 @@ import { GroundLine } from "./graveyard/ground-line";
 import { GROUND_TOP } from "./graveyard/graveyard-backdrop";
 import { NEW_TAB_TEXT } from "./logic/cancel-text";
 import { PRIVACY_TOMBSTONE, SITE_LINKS_NAME } from "./logic/chrome-text";
-import { KIRO_LINK, REAPER_DESCRIPTION, REAPER_LINK, REPO_LINK } from "./logic/landing-text";
-import { PRIVACY_NOTE } from "./logic/memory-text";
+import {
+  KIRO_LINK,
+  REAPER_DESCRIPTION,
+  REAPER_LABEL,
+  REAPER_LINK,
+  REPO_LINK,
+} from "./logic/landing-text";
+import { PRIVACY_LABEL, PRIVACY_NOTE } from "./logic/memory-text";
 
 export interface SiteFooterProps {
   noteRef: Ref<HTMLParagraphElement>;
@@ -121,12 +127,20 @@ export function SiteFooter({
           </li>
         ))}
       </ul>
-      <p id={reaperDescId} className="relative mt-4 text-small text-bone">
-        {REAPER_DESCRIPTION}
-      </p>
-      <p ref={noteRef} tabIndex={-1} className="relative mt-2 text-small text-bone">
-        {PRIVACY_NOTE}
-      </p>
+      {/* Each line leads with a bold label; the described paragraph and the focused note stay
+          exactly their texts (pro-polish Req 2.3, 2.6 and task 46). */}
+      <div data-footer-line="reaper" className="relative mt-4 text-small text-bone">
+        <span className="font-bold">{REAPER_LABEL}</span>{" "}
+        <p id={reaperDescId} className="inline">
+          {REAPER_DESCRIPTION}
+        </p>
+      </div>
+      <div data-footer-line="privacy" className="relative mt-2 text-small text-bone">
+        <span className="font-bold">{PRIVACY_LABEL}</span>{" "}
+        <p ref={noteRef} tabIndex={-1} className="inline">
+          {PRIVACY_NOTE}
+        </p>
+      </div>
       <span id={newTabId} className="sr-only">
         {NEW_TAB_TEXT}
       </span>

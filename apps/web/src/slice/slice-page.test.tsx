@@ -294,9 +294,8 @@ describe("SlicePage: Results from a Sample", () => {
     for (const span of moneySpans) expect(span.classList.contains("money")).toBe(true);
 
     expect(screen.getByText(/Still draining/).textContent).toContain(formatMoney(135564, "USD"));
-    expect(
-      screen.getByText("No currency was found in the statement, so amounts are shown in USD."),
-    ).toBeTruthy();
+    // The US Sample names its currency, so no currency was assumed.
+    expect(screen.queryByText(/No currency was found/)).toBeNull();
   });
 
   it("announces the first card in the live region", async () => {
@@ -674,12 +673,20 @@ describe("SlicePage: Guessed-only group", () => {
 });
 
 describe("SlicePage: Assumed value", () => {
-  it("notes that USD was assumed when the statement names no currency", async () => {
+  it("shows no assumed-currency note for the US Sample, which names its currency", async () => {
     render(<App />);
     await summon();
-    expect(
-      screen.getByText("No currency was found in the statement, so amounts are shown in USD."),
-    ).toBeTruthy();
+    expect(screen.queryByText(/No currency was found/)).toBeNull();
+  });
+
+  it("notes that USD was assumed when an uploaded file with the US Sample text names no currency", async () => {
+    render(<App />);
+    dropFiles([csvFile(SAMPLES[0]?.text ?? "", "us-signed.csv")]);
+    await screen.findByRole("heading", { level: 2, name: "Recurring charges found" });
+    expect(screen.getAllByText(/No currency was found/)).toHaveLength(1);
+    expect(screen.getByText(/No currency was found/).textContent).toBe(
+      "No currency was found in the statement, so amounts are shown in USD.",
+    );
   });
 
   it("shows the note in NoSubscriptionsView as a muted p after the summary line (Req 10.1)", () => {

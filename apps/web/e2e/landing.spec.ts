@@ -765,18 +765,30 @@ test.describe("footer layout", () => {
       const description = footer.locator("p", {
         hasText: "A Kiro Crew app that watches for new statements each month",
       });
+      // The description is an inline p after its bold label (pro-polish task 46); the line
+      // wrapper holding both spans the column.
+      const line = footer.locator('[data-footer-line="reaper"]');
+      await expect(line.locator("p")).toHaveText(
+        "A Kiro Crew app that watches for new statements each month and drafts cancellation emails when you ask.",
+      );
       const descBox = await description.boundingBox();
+      const lineBox = await line.boundingBox();
       expect(descBox, `${where}: description box`).not.toBeNull();
-      if (descBox === null) return;
+      expect(lineBox, `${where}: description line box`).not.toBeNull();
+      if (descBox === null || lineBox === null) return;
       for (const bottom of stoneBottoms) {
         expect(
           descBox.y,
           `${where}: description top ${descBox.y} vs stone bottom ${bottom}`,
         ).toBeGreaterThanOrEqual(bottom);
+        expect(
+          lineBox.y,
+          `${where}: description line top ${lineBox.y} vs stone bottom ${bottom}`,
+        ).toBeGreaterThanOrEqual(bottom);
       }
       expect(
-        Math.abs(descBox.width - listBox.width),
-        `${where}: description width ${descBox.width} vs list width ${listBox.width}`,
+        Math.abs(lineBox.width - listBox.width),
+        `${where}: description line width ${lineBox.width} vs list width ${listBox.width}`,
       ).toBeLessThanOrEqual(1);
     });
   }

@@ -500,7 +500,9 @@ describe("Progress dots and the footnote in the Page (Req 10.1, 10.2)", () => {
 
   it("shows the assumed-currency footnote as a muted p after the summary line", async () => {
     render(<App />);
-    await summon();
+    // An uploaded file is read with no currency option, so USD is assumed (the US Sample names it).
+    dropFile(new File([SAMPLES[0]?.text ?? ""], "us-signed.csv", { type: "text/csv" }));
+    await screen.findByRole("heading", { level: 2, name: RESULTS_HEADING });
     const note = screen.getByText(
       "No currency was found in the statement, so amounts are shown in USD.",
     );

@@ -9,6 +9,7 @@ import {
   FORGET_QUESTION,
   FORGOTTEN,
   FORGOTTEN_REMOVE_FAILED,
+  PRIVACY_LABEL,
   PRIVACY_NOTE,
   MEMORY_HEADING,
   MEMORY_HINT,
@@ -36,6 +37,10 @@ describe("Landing privacy texts", () => {
       "Your statement stays on this device and is never uploaded. Nothing is kept after you close this page unless you choose to remember your graveyard.",
     );
     expect(STATEMENT_TIP).toBe("Tip: 2 to 3 months of transactions works best.");
+  });
+
+  it("PRIVACY_LABEL equals its text exactly", () => {
+    expect(PRIVACY_LABEL).toBe("Privacy:");
   });
 
   it("MEMORY_SHORT equals its text exactly and makes no claim beyond MEMORY_HINT (pro-polish R9.4, R9.6)", () => {

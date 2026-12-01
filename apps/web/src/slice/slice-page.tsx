@@ -247,6 +247,8 @@ export function SlicePage({ store, initialStore }: SlicePageProps) {
     dispatch({ type: "start", runId, sourceName, ...(from === undefined ? {} : { from }) });
 
     let text: string;
+    // Only a Sample names its currency; an uploaded file is read with no options.
+    const currency = source.kind === "sample" ? source.sample.currency : undefined;
     if (source.kind === "file") {
       try {
         const bytes = new Uint8Array(await source.file.arrayBuffer());
@@ -265,7 +267,9 @@ export function SlicePage({ store, initialStore }: SlicePageProps) {
 
     await nextFrame();
     await nextTask();
-    dispatch({ type: "finish", runId, outcome: analyzeStatement(text) });
+    const outcome =
+      currency === undefined ? analyzeStatement(text) : analyzeStatement(text, { currency });
+    dispatch({ type: "finish", runId, outcome });
   }
 
   function onFiles(files: File[], from?: StartFrom) {

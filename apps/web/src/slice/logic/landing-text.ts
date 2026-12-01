@@ -41,6 +41,8 @@ export const REAPER_LINK = {
 };
 export const REAPER_DESCRIPTION =
   "A Kiro Crew app that watches for new statements each month and drafts cancellation emails when you ask.";
+/** The bold lead-in shown just before the Reaper description (pro-polish task 46). */
+export const REAPER_LABEL = "The Reaper:";
 export const KIRO_LINK = {
   text: "Built with Kiro",
   href: "https://kiro.dev",

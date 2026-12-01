@@ -461,6 +461,12 @@ Tasks 35 and 36 build the Wide layout; tasks 37 and 38 change "Seal the grave"; 
   - Rerun the task 45 checkpoint commands including the whole e2e run; all must pass.
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 8.6, 9.4, 12.9, 13.1, 13.2, 13.6_
 
+- [x] 46. Footer lead-in labels (`site-footer.tsx`, `logic/landing-text.ts`, `logic/memory-text.ts`)
+  - Owner decision, no requirement change: each footer line starts with a bold label, `REAPER_LABEL` ("The Reaper:", exported from `logic/landing-text.ts`) and `PRIVACY_LABEL` ("Privacy:", exported from `logic/memory-text.ts`). Each line is a new `div` wrapper with the old classes (`relative mt-4|mt-2 text-small text-bone`) holding `<span class="font-bold">label</span>`, one space, and the old `p` made `inline`.
+  - The `p` with the Reaper description id keeps exactly `REAPER_DESCRIPTION`, so the link's description is unchanged (Req 2.3). The `p` holding `noteRef` keeps exactly `PRIVACY_NOTE` and `tabIndex={-1}` (Req 2.6). The focus ring wraps only the note text; the owner accepted this. Layout, spacing and contrast are unchanged.
+  - Tests: TXT pins both labels; LP "shows the four tombstones…" adds both labels to the DOM order and checks each label is the `span.font-bold` right before its `p`, with the wrapper's text and classes exact; LP "the Reaper description is a paragraph…" also checks the label is its previous sibling; CH adds "leads the Reaper description and the Privacy note with bold labels, after the list". No assertion is removed or widened.
+  - _Requirements: 2.3, 2.6_
+
 ### Traceability
 
 "CH" is `slice/chrome/chrome.test.tsx`; "STT" is `slice/statement/statement.test.tsx`; "PS" is `slice/page-state.test.ts`; "PL" is `slice/page-state.leave.property.test.ts`; "SPT" is `slice/slice-page.test.tsx`; "LP" is `slice/landing-page.test.tsx`; "GF" is `slice/graveyard-flow.test.tsx`; "GMF" is `slice/graveyard-memory-flow.test.tsx`; "OP" is `slice/one-primary.test.tsx`; "PPT" is `slice/pro-polish-page.test.tsx`; "TXT" is `logic/chrome-text.test.ts`, `logic/landing-text.test.ts` and `logic/memory-text.test.ts`; "MO" is `graveyard/motion.test.ts`; "BV" is `slice/button-variants.test.ts`; "CT" is `src/contrast.test.ts`; "ST" is `src/static-checks.test.ts`; "PP" is `e2e/pro-polish.spec.ts`; "SP" is `e2e/share-preview.spec.ts`; "LS" is `e2e/landing.spec.ts`; "LY" is `e2e/layout.spec.ts`; "DP" is `e2e/demo-path.spec.ts`.
