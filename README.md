@@ -7,6 +7,7 @@
 <h3 align="center">Forgotten subscriptions keep billing, every month, for years.<br>Zombills reads your bank statement in your browser, raises every recurring charge as an undead card,<br>and lets you bury the ones still feeding on you.</h3>
 
 <p align="center">
+  <a href="https://youtu.be/JdEOxvZNxN8"><img alt="Watch the 2-minute demo" src="https://img.shields.io/badge/▶_Watch_the_demo-2_min-F2994A?style=for-the-badge&labelColor=0B0D12"></a>
   <a href="https://zombills.netlify.app"><img alt="Try it live" src="https://img.shields.io/badge/▶_Try_it_live-no_sign--up-8FD694?style=for-the-badge&labelColor=0B0D12"></a>
   <a href="#-see-it-in-5-screens"><img alt="See it" src="https://img.shields.io/badge/📸_See_it-5_screens-ECE6D6?style=for-the-badge&labelColor=0B0D12"></a>
   <a href="https://github.com/zaxcoraider/zombills-reaper"><img alt="The Reaper" src="https://img.shields.io/badge/🦇_The_Reaper-monthly_watch-A99BF2?style=for-the-badge&labelColor=0B0D12"></a>
@@ -18,13 +19,14 @@
   <a href="#-the-zombills-ecosystem"><img alt="Zombills ecosystem: 2 apps" src="https://img.shields.io/badge/Ecosystem-web_%2B_Kiro_Crew-ECE6D6?style=flat-square&labelColor=0B0D12"></a>
   <a href="#-privacy"><img alt="Runs in your browser" src="https://img.shields.io/badge/Privacy-never_uploaded-8FD694?style=flat-square&labelColor=0B0D12"></a>
   <a href="#-privacy"><img alt="No bank login" src="https://img.shields.io/badge/Bank_login-none-8FD694?style=flat-square&labelColor=0B0D12"></a>
-  <a href="#-proof"><img alt="3,796 unit tests" src="https://img.shields.io/badge/Unit_tests-3,796_passing-ECE6D6?style=flat-square&labelColor=0B0D12"></a>
+  <a href="#-proof"><img alt="3,801 unit tests" src="https://img.shields.io/badge/Unit_tests-3,801_passing-ECE6D6?style=flat-square&labelColor=0B0D12"></a>
   <a href="#-proof"><img alt="193 browser tests" src="https://img.shields.io/badge/Browser_tests-193_passing-ECE6D6?style=flat-square&labelColor=0B0D12"></a>
   <a href="https://zombills.netlify.app"><img alt="Netlify" src="https://img.shields.io/badge/Netlify-live-ECE6D6?style=flat-square&labelColor=0B0D12"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-ECE6D6?style=flat-square&labelColor=0B0D12"></a>
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/JdEOxvZNxN8">Demo video</a> ·
   <a href="#-see-it-in-5-screens">See it</a> ·
   <a href="#-the-problem">The problem</a> ·
   <a href="#%EF%B8%8F-how-it-works">How it works</a> ·
@@ -33,6 +35,11 @@
   <a href="#-built-with-kiro">Built with Kiro</a> ·
   <a href="#-proof">Proof</a> ·
   <a href="#-run-it-yourself">Run it</a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/JdEOxvZNxN8"><img src="docs/screens/demo-video.jpg" alt="Watch the Zombills demo video on YouTube (2 minutes 19 seconds)" width="80%"></a>
+  <br><sub>▶ <a href="https://youtu.be/JdEOxvZNxN8"><b>Watch the 2-minute demo</b></a>: the website, The Reaper on Telegram, and how Kiro built it.</sub>
 </p>
 
 <p align="center">
@@ -157,7 +164,7 @@ Kiro wrote every spec, steering doc, hook, agent, test and line of app code in t
 | Check                                                                                                        | Result                                                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Core unit and property tests (Vitest + fast-check)                                                           | **2,358** passing                                                                                                                                                                                              |
-| Web unit and component tests                                                                                 | **1,438** passing                                                                                                                                                                                              |
+| Web unit and component tests                                                                                 | **1,443** passing                                                                                                                                                                                              |
 | Browser tests (Playwright: flows, layout at 320 to 1600 px, 200 % text, reduced motion, no outside requests) | **193** passing                                                                                                                                                                                                |
 | The Reaper                                                                                                   | **453** passing                                                                                                                                                                                                |
 | Cancel links                                                                                                 | Opened one by one in a real browser on 2026-11-16. 22 were fixed or replaced, and 9 are left unverified (geo-blocked) and say so. See the [record](.kiro/specs/cancel-helper/link-verification-2026-11-16.md). |
